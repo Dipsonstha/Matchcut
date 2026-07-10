@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes shadcn@latest init -y -t next -b radix -p nova --css-variables --no-pointer)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(npm install *)",
+      "Bash(npm audit *)",
+      "Bash(mkdir -p /d/MatchCut/.claude)",
+      "Bash(npm run *)",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object -Property LocalPort,OwningProcess\")",
+      "Bash(powershell -Command \"Get-Process -Id 14292 -ErrorAction SilentlyContinue | Select-Object -Property Id,ProcessName,Path,StartTime\")",
+      "Bash(powershell -Command \"Get-CimInstance Win32_Process -Filter \\\\\"ProcessId=14292\\\\\" | Select-Object -Property ProcessId,CommandLine\")",
+      "Bash(powershell -Command \"Stop-Process -Id 14292 -Force\")",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue\")",
+      "PowerShell(Stop-Process -Id 14292 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
