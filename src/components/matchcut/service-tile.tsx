@@ -22,7 +22,7 @@ export function ServiceTile({ service, selected, onToggle }: ServiceTileProps) {
       onClick={onToggle}
       whileTap={{ scale: 0.97 }}
       className={cn(
-        "relative flex h-24 flex-col items-center justify-center gap-2 rounded-md transition-colors",
+        "relative flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md transition-colors",
         selected
           ? "border-brand-violet bg-surface-2 border-2"
           : "border-border-subtle bg-surface-1 border",
