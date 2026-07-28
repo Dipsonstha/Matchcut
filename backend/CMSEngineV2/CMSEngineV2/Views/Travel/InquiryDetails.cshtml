@@ -1,0 +1,73 @@
+@model ModelEntities.TravelEntities.TravelInquiryInfo
+@{
+    ViewData["Title"] = "Inquiry from " + Model.FullName;
+    var statuses = new[] { "New", "Replied", "Closed" };
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-8 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                    <p>Received @Model.AddedOn.ToString("dd MMM yyyy HH:mm")</p>
+                </div>
+                <div class="tab-inn">
+                    <table class="bordered" style="width:100%;">
+                        <tr><td style="width:200px;"><strong>Type</strong></td><td>@Model.InquiryType</td></tr>
+                        @if (!string.IsNullOrEmpty(Model.DestinationName))
+                        {
+                            <tr><td><strong>Destination</strong></td><td>@Model.DestinationName</td></tr>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.PackageName))
+                        {
+                            <tr><td><strong>Package</strong></td><td>@Model.PackageName</td></tr>
+                        }
+                        <tr><td><strong>Email</strong></td><td><a href="mailto:@Model.Email">@Model.Email</a></td></tr>
+                        <tr><td><strong>Phone</strong></td><td>@(Model.Phone ?? "-")</td></tr>
+                        <tr><td><strong>Country</strong></td><td>@(Model.Country ?? "-")</td></tr>
+                        <tr><td><strong>Travelers</strong></td><td>@(Model.Travelers?.ToString() ?? "-")</td></tr>
+                        <tr><td><strong>Travel Date</strong></td><td>@(Model.TravelDate?.ToString("dd MMM yyyy") ?? "-")</td></tr>
+                        <tr><td><strong>Message</strong></td><td>@Model.Message</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>Manage</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="updateinquirystatus" asp-controller="travel" method="post">
+                        <input type="hidden" name="inquiryId" value="@Model.InquiryID" />
+                        <div class="input-field">
+                            <select name="status" class="fstdropdown-select">
+                                @foreach (var s in statuses)
+                                {
+                                    if (s == Model.Status)
+                                    {
+                                        <option value="@s" selected>@s</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@s">@s</option>
+                                    }
+                                }
+                            </select>
+                            <label>Status</label>
+                        </div>
+                        <div class="input-field">
+                            <textarea name="reply" class="materialize-textarea" placeholder="Reply notes...">@Model.Reply</textarea>
+                            <label>Reply / Notes</label>
+                        </div>
+                        <div class="input-field btn_safe_cnc">
+                            <button type="submit" class="btn btn-success">Update</button>
+                            <a href="/travel/inquirylist" class="waves-effect waves-light btn btn-danger">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

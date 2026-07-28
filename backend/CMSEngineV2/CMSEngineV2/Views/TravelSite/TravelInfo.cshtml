@@ -1,0 +1,56 @@
+@model List<ModelEntities.TravelEntities.TravelInformationInfo>
+@{
+    var categoryLabels = new Dictionary<string, string>
+    {
+        ["Visa"] = "Visa", ["Weather"] = "Weather", ["PackingList"] = "Packing List",
+        ["Currency"] = "Currency", ["TravelTips"] = "Travel Tips", ["Insurance"] = "Insurance",
+        ["Permits"] = "Permits", ["EmergencyContact"] = "Emergency Contacts"
+    };
+    var groups = Model.GroupBy(i => i.Category).OrderBy(g => Array.IndexOf(categoryLabels.Keys.ToArray(), g.Key));
+}
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("10")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>Travel Information</span></div>
+            <h1>Travel information</h1>
+            <p class="lead" style="color:rgba(255,255,255,.85);">Everything you need to prepare — visas, weather, packing, permits and more.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+    <div class="container">
+        @if (Model.Any())
+        {
+            @foreach (var group in groups)
+            {
+                <div class="reveal in" style="margin-bottom:44px;">
+                    <span class="kicker">@(categoryLabels.TryGetValue(group.Key, out var label) ? label : group.Key)</span>
+                    <div class="card-grid card-grid--3">
+                        @foreach (var info in group)
+                        {
+                            <a class="feature" href="/travel-info/@info.Slug">
+                                <div class="feature__icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+                                </div>
+                                <h3>@info.Title</h3>
+                                <p>@info.Summary</p>
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="text-align:center;color:var(--mist);padding:60px 0;">Travel guides are being prepared.</p>
+        }
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>

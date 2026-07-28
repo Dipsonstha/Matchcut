@@ -1,0 +1,27 @@
+@model ModelEntities.TravelEntities.TravelInformationInfo
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("10")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <a href="/travel-info">Travel Info</a> <span>/</span> <span>@Model.Title</span></div>
+            <h1>@Model.Title</h1>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:56px;">
+    <div class="container">
+        <article class="prose reveal in">
+            @Html.Raw(Model.Content)
+        </article>
+        <div style="margin-top:44px;">
+            <a href="/travel-info" class="btn btn--line btn--sm">← All travel information</a>
+        </div>
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>

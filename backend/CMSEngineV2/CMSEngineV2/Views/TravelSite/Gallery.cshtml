@@ -1,0 +1,96 @@
+@model List<ModelEntities.SystemManageModel.GalleryInfo>
+@{
+    var categories = Model.Where(g => !string.IsNullOrEmpty(g.Category))
+        .Select(g => g.Category).Distinct().OrderBy(c => c).ToList();
+
+    // flatten albums into individual images
+    var items = new List<(string Img, string Album, string Category, bool IsVideo, string VideoLink)>();
+    foreach (var album in Model)
+    {
+        if (album.IsVideo && !string.IsNullOrEmpty(album.VideoLink))
+        {
+            items.Add((album.CoverImage, album.GalleryName, album.Category ?? "", true, album.VideoLink));
+            continue;
+        }
+        var imgs = (album.Image ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var img in imgs)
+        {
+            items.Add((img.Trim(), album.GalleryName, album.Category ?? "", false, null));
+        }
+    }
+    var initialVisible = 12;
+    var idx = 0;
+}
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("55")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>Gallery</span></div>
+            <h1>Gallery</h1>
+            <p class="lead" style="color:rgba(255,255,255,.85);">Real moments from real journeys — no stock photos here.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+    <div class="container">
+        @if (categories.Any())
+        {
+            <div class="filter-pills">
+                <button type="button" class="active" data-filter="all">All</button>
+                @foreach (var c in categories)
+                {
+                    <button type="button" data-filter="@c">@c</button>
+                }
+            </div>
+        }
+
+        @if (items.Any())
+        {
+            <div class="masonry">
+                @foreach (var item in items)
+                {
+                    var hidden = idx++ >= initialVisible ? "is-hidden" : "";
+                    if (item.IsVideo)
+                    {
+                        <a class="masonry__item glightbox @hidden" href="@item.VideoLink" data-category="@item.Category" aria-label="@item.Album (video)">
+                            @if (!string.IsNullOrEmpty(item.Img))
+                            {
+                                <img class="lazyimg" src="@item.Img" alt="@item.Album" loading="lazy" />
+                            }
+                            <span style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;z-index:2;">
+                                <svg width="52" height="52" viewBox="0 0 24 24" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="11" /><path d="m10 8 6 4-6 4V8z" fill="#fff" /></svg>
+                            </span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="masonry__item glightbox @hidden" href="@item.Img" data-category="@item.Category" data-gallery="site" aria-label="@item.Album">
+                            <img class="lazyimg" src="@item.Img" alt="@item.Album" loading="lazy" />
+                        </a>
+                    }
+                }
+            </div>
+            <div data-gallery-sentinel></div>
+        }
+        else
+        {
+            <p style="text-align:center;color:var(--mist);padding:60px 0;">Photos are on their way — check back soon.</p>
+        }
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>
+
+@section css {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+    <style>.masonry__item.is-hidden { display: none; }</style>
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script>GLightbox({ selector: '.glightbox' });</script>
+}

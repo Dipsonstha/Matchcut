@@ -1,0 +1,73 @@
+@model ModelEntities.TravelEntities.TravelSearchViewModel
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("30")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>Tours</span></div>
+            <h1>Tour packages</h1>
+            <p class="lead" style="color:rgba(255,255,255,.85);max-width:56ch;">Every itinerary is field-tested by our own guides — and every departure is backed by 24/7 support.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+    <div class="container">
+        <form method="get" action="/tours" class="filter-pills" style="align-items:center;">
+            <select name="destination" class="btn btn--line btn--sm" style="cursor:pointer;" onchange="this.form.submit()">
+                <option value="">All destinations</option>
+                @foreach (var d in Model.AllDestinations)
+                {
+                    if (d.Slug == Model.DestinationSlug)
+                    {
+                        <option value="@d.Slug" selected>@d.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@d.Slug">@d.Name</option>
+                    }
+                }
+            </select>
+            <select name="difficulty" class="btn btn--line btn--sm" style="cursor:pointer;" onchange="this.form.submit()">
+                @foreach (var diff in new[] { "", "Easy", "Moderate", "Challenging", "Strenuous" })
+                {
+                    var label = diff == "" ? "Any difficulty" : diff;
+                    if (diff == (Model.Difficulty ?? ""))
+                    {
+                        <option value="@diff" selected>@label</option>
+                    }
+                    else
+                    {
+                        <option value="@diff">@label</option>
+                    }
+                }
+            </select>
+            @if (!string.IsNullOrEmpty(Model.DestinationSlug) || !string.IsNullOrEmpty(Model.Difficulty))
+            {
+                <a href="/tours" class="btn btn--line btn--sm">Clear filters</a>
+            }
+        </form>
+
+        @if (Model.Results.Any())
+        {
+            <div class="card-grid card-grid--3 reveal-stagger in" style="margin-top:26px;">
+                @foreach (var p in Model.Results)
+                {
+                    <partial name="_TourCard" model="p" />
+                }
+            </div>
+        }
+        else
+        {
+            <div style="text-align:center;padding:80px 0;color:var(--mist);">
+                <h3>No tours match those filters</h3>
+                <p>Try widening your search, or <a href="/contact" style="color:var(--pine);font-weight:600;">ask us to design a custom trip</a>.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>

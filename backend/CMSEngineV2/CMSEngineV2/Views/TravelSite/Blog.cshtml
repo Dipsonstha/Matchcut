@@ -1,0 +1,57 @@
+@model List<ModelEntities.TravelEntities.BlogPreviewItem>
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("70")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>Blog</span></div>
+            <h1>Travel stories</h1>
+            <p class="lead" style="color:rgba(255,255,255,.85);">Trip reports, route guides and news from the trail.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+    <div class="container">
+        @if (Model.Any())
+        {
+            <div class="card-grid card-grid--3 reveal-stagger in">
+                @foreach (var b in Model)
+                {
+                    <article class="t-card">
+                        <a class="t-card__media skeleton" href="/blog/@b.PageUrl">
+                            @if (!string.IsNullOrEmpty(b.SeoImage))
+                            {
+                                <img class="lazyimg" src="@b.SeoImage" alt="@b.Title" loading="lazy" />
+                            }
+                            else
+                            {
+                                <partial name="_HeroArt" model="@((Math.Abs(b.Title?.GetHashCode() ?? 0) % 90).ToString())" />
+                            }
+                        </a>
+                        <div class="t-card__body">
+                            <span class="blog-card__date">@(b.PostedOn?.ToString("dd MMM yyyy"))</span>
+                            <h3><a href="/blog/@b.PageUrl">@b.Title</a></h3>
+                            <p class="excerpt">@b.Description</p>
+                            <div class="t-card__foot">
+                                <a class="link-arrow" href="/blog/@b.PageUrl">
+                                    Read story
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p style="text-align:center;color:var(--mist);padding:60px 0;">Stories coming soon.</p>
+        }
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>

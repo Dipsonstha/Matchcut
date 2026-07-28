@@ -1,0 +1,122 @@
+@using ModelEntities.TravelEntities
+@{
+    var settings = ViewBag.SiteSettings as TravelSiteSettings ?? new TravelSiteSettings();
+    var team = ViewBag.Team as List<ModelEntities.SystemManageModel.AppMembersInfo> ?? new();
+    var testimonials = ViewBag.Testimonials as List<TestimonialInfo> ?? new();
+}
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("40")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>About</span></div>
+            <h1>Mountain people, <br />running mountain journeys</h1>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;" id="about-grid">
+        <div class="reveal in">
+            <span class="kicker">Our story</span>
+            <h2>Since @settings.FoundedYear, one valley at a time</h2>
+            <p style="font-size:1.05rem;">Cheerful Holiday was founded in Kathmandu in @settings.FoundedYear by Narayan Prasad Gurung — "Koney" to three decades of trekkers — who has guided in these mountains since 1989. What began as a one-man trekking outfit is now a licensed operator (No. @settings.LicenseNo) with offices in Kathmandu and Hong Kong.</p>
+            <p style="font-size:1.05rem;">We keep our groups small, our guides local, and our pricing honest. Every itinerary we sell is one our own team has walked — usually many times, in every season.</p>
+            <div style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;">
+                <a href="/tours" class="btn btn--primary">See our tours</a>
+                <a href="/contact" class="btn btn--line">Talk to us</a>
+            </div>
+        </div>
+        <div class="reveal in" style="display:grid;gap:16px;">
+            <div class="feature">
+                <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z" /><path d="m9 12 2 2 4-4" /></svg></div>
+                <h3>Government licensed</h3>
+                <p>Registered under Nepal's company act — license No. @settings.LicenseNo, operating since @settings.FoundedYear.</p>
+            </div>
+            <div class="feature">
+                <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /><circle cx="9" cy="7" r="4" /></svg></div>
+                <h3>Local crews, fair pay</h3>
+                <p>Our guides and porters are employed year-round, insured, and equipped properly at altitude.</p>
+            </div>
+            <div class="feature">
+                <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></div>
+                <h3>24/7 on-trip support</h3>
+                <p>Two offices, two time zones — someone always answers when you're on the trail.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (team.Any())
+{
+    <section class="section section--sand">
+        <div class="container">
+            <div class="section-head section-head--center reveal">
+                <span class="kicker">The team</span>
+                <h2>People behind the journeys</h2>
+            </div>
+            <div class="card-grid card-grid--4 reveal-stagger">
+                @foreach (var m in team)
+                {
+                    <div class="t-card" style="text-align:center;">
+                        <div class="t-card__media skeleton" style="aspect-ratio:1/1;">
+                            @if (!string.IsNullOrEmpty(m.Photo))
+                            {
+                                <img class="lazyimg" src="@m.Photo" alt="@m.FullName" loading="lazy" />
+                            }
+                            else
+                            {
+                                <partial name="_HeroArt" model="@("20")" />
+                            }
+                        </div>
+                        <div class="t-card__body" style="align-items:center;">
+                            <h3 style="font-size:1.1rem;">@m.FullName</h3>
+                            <p style="font-size:13.5px;color:var(--pine);font-weight:600;margin:0;">@m.Position</p>
+                            @if (!string.IsNullOrEmpty(m.Description))
+                            {
+                                <p class="excerpt" style="font-size:13.5px;">@m.Description</p>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (testimonials.Any())
+{
+    <section class="section">
+        <div class="container">
+            <div class="section-head section-head--center reveal">
+                <span class="kicker">Traveller stories</span>
+                <h2>Don't take our word for it</h2>
+            </div>
+            <div class="card-grid card-grid--3 reveal-stagger">
+                @foreach (var t in testimonials)
+                {
+                    <div class="quote-card">
+                        <div class="quote-card__stars">@string.Concat(Enumerable.Repeat("★", t.Rating))</div>
+                        <blockquote>"@t.Review"</blockquote>
+                        <div class="quote-card__person">
+                            <span class="avatar-fallback">@(t.CustomerName?.Substring(0, 1))</span>
+                            <div>
+                                <strong>@t.CustomerName</strong>
+                                <span>@t.Country</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>
+
+@section css {
+    <style>@@media (max-width: 900px) { #about-grid { grid-template-columns: 1fr !important; } }</style>
+}

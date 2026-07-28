@@ -1,0 +1,160 @@
+@using ModelEntities.TravelEntities
+@{
+    var meta = ViewBag.TravelMeta as TravelMeta ?? new TravelMeta();
+    var settings = ViewBag.SiteSettings as TravelSiteSettings ?? new TravelSiteSettings();
+    var title = string.IsNullOrWhiteSpace(meta.Title) ? settings.CompanyName + " — " + settings.Tagline : meta.Title + " | " + settings.CompanyName;
+    var currentPath = Context.Request.Path.ToString().ToLower();
+    string NavActive(string prefix) => (prefix == "/" ? currentPath == "/" : currentPath.StartsWith(prefix)) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    @if (!string.IsNullOrWhiteSpace(meta.Description))
+    {
+        <meta name="description" content="@meta.Description" />
+    }
+    @if (!string.IsNullOrWhiteSpace(meta.Keywords))
+    {
+        <meta name="keywords" content="@meta.Keywords" />
+    }
+    @if (!string.IsNullOrWhiteSpace(meta.CanonicalUrl))
+    {
+        <link rel="canonical" href="@meta.CanonicalUrl" />
+    }
+    <meta property="og:title" content="@(string.IsNullOrWhiteSpace(meta.Title) ? settings.CompanyName : meta.Title)" />
+    <meta property="og:type" content="@meta.OgType" />
+    <meta property="og:site_name" content="@settings.CompanyName" />
+    @if (!string.IsNullOrWhiteSpace(meta.Description))
+    {
+        <meta property="og:description" content="@meta.Description" />
+    }
+    @if (!string.IsNullOrWhiteSpace(meta.OgImage))
+    {
+        <meta property="og:image" content="@meta.OgImage" />
+    }
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/travel/css/travel.css" asp-append-version="true" />
+    @RenderSection("css", required: false)
+</head>
+<body class="travel-site">
+    <div class="page-veil"></div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/">
+                <span class="brand__mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 19l5.5-11 3 6 2.5-4 3 9" /></svg>
+                </span>
+                <span>Cheerful Holiday</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="/" class="@NavActive("/")">Home</a>
+                <a href="/destinations" class="@NavActive("/destinations")">Destinations</a>
+                <a href="/tours" class="@NavActive("/tours")">Tours</a>
+                <a href="/gallery" class="@NavActive("/gallery")">Gallery</a>
+                <a href="/blog" class="@NavActive("/blog")">Blog</a>
+                <a href="/travel-info" class="@NavActive("/travel-info")">Travel Info</a>
+                <a href="/about" class="@NavActive("/about")">About</a>
+                <a href="/contact" class="@NavActive("/contact")">Contact</a>
+                <a href="/tours" class="btn btn--gold btn--sm nav-cta">Plan a Trip</a>
+            </nav>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="/" style="color:#fff;margin-bottom:18px;">
+                        <span class="brand__mark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 19l5.5-11 3 6 2.5-4 3 9" /></svg>
+                        </span>
+                        <span>Cheerful Holiday</span>
+                    </a>
+                    <p>@settings.AboutShort</p>
+                    <div class="footer-social">
+                        @if (!string.IsNullOrWhiteSpace(settings.Facebook))
+                        {
+                            <a href="@settings.Facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" /></svg></a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(settings.Instagram))
+                        {
+                            <a href="@settings.Instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(settings.Youtube))
+                        {
+                            <a href="@settings.Youtube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 4 12 4 12 4s-4.6 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.4.8 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.9.2 7.6.2 7.6.2s4.6 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.9l6.2 3.1-6.2 3.1z" /></svg></a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(settings.Whatsapp))
+                        {
+                            <a href="https://wa.me/@(settings.Whatsapp.Replace("+", "").Replace("-", ""))" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.4 0 .1 0 .7-.3 1.2z" /></svg></a>
+                        }
+                    </div>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="/destinations">Destinations</a></li>
+                        <li><a href="/tours">Tour Packages</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/testimonials">Testimonials</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/travel-info">Travel Information</a></li>
+                        <li><a href="/faq">FAQs</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms &amp; Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in touch</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                            <span>@settings.Address</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z" /></svg>
+                            <span><a href="tel:@settings.Phone.Replace(" ", "")">@settings.Phone</a></span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+                            <span><a href="mailto:@settings.Email">@settings.Email</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© @DateTime.Now.Year @settings.CompanyName Pvt. Ltd. — Licensed travel operator (No. @settings.LicenseNo), est. @settings.FoundedYear.</span>
+                <span>Kathmandu · Hong Kong</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6" /></svg>
+    </button>
+
+    <script src="~/travel/js/travel.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

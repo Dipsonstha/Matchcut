@@ -1,0 +1,91 @@
+@model ModelEntities.TravelEntities.TestimonialInfo
+@{
+    ViewData["Title"] = Model != null && Model.TestimonialID != Guid.Empty ? "Update Testimonial" : "Add Testimonial";
+    var photo = Model?.Photo;
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addtestimonial" asp-controller="travel" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="TestimonialID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s4">
+                                <input asp-for="CustomerName" class="validate" required>
+                                <label asp-for="CustomerName">Customer Name</label>
+                                <span asp-validation-for="CustomerName" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="Country" class="validate">
+                                <label asp-for="Country">Country</label>
+                            </div>
+                            <div class="input-field col s4">
+                                <select asp-for="Rating" class="fstdropdown-select">
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="1">1 - Poor</option>
+                                </select>
+                                <label asp-for="Rating">Rating</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="TourName" class="validate">
+                                <label asp-for="TourName">Tour / Trip Taken (optional)</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Review" class="materialize-textarea" required></textarea>
+                                <label asp-for="Review">Review</label>
+                                <span asp-validation-for="Review" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Customer Photo</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="photofile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="photopreview">
+                                </div>
+                                <input asp-for="Photo" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(photo) ? "/images/collection/coll-3.jpg" : photo)" height="70" id="photopreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s6">
+                                <input asp-for="IsFeatured" type="checkbox" class="filled-in" />
+                                <label asp-for="IsFeatured">Featured (homepage slider)</label>
+                            </div>
+                            <div class="input-label-check col s6">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/travel/testimoniallist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+@using ModelEntities.TravelEntities
+@{
+    var settings = ViewBag.SiteSettings as TravelSiteSettings ?? new TravelSiteSettings();
+}
+<section class="section" style="padding-top:170px;">
+    <div class="container" style="max-width:800px;">
+        <span class="kicker">Legal</span>
+        <h1 style="font-size:2.4rem;">Privacy Policy</h1>
+        <article class="prose">
+            <p>@settings.CompanyName Pvt. Ltd. ("we", "us") respects your privacy. This policy explains what we collect and why.</p>
+            <h2>What we collect</h2>
+            <p>When you make a booking or inquiry we collect your name, email address, phone number, country and the trip details you share with us. Newsletter signup stores only your email address.</p>
+            <h2>How we use it</h2>
+            <p>We use your information solely to respond to inquiries, arrange your trip (including permits and internal bookings that legally require traveller details), and — if you subscribed — send occasional travel updates. We never sell your data.</p>
+            <h2>Who we share it with</h2>
+            <p>Only the service providers needed to run your trip: airlines, lodges, permit offices and insurers. Each receives the minimum required.</p>
+            <h2>Retention &amp; your rights</h2>
+            <p>Booking records are kept as required by Nepali law. You may request a copy of your data, correction, or deletion at any time by writing to <a href="mailto:@settings.Email">@settings.Email</a>.</p>
+            <h2>Cookies</h2>
+            <p>This site uses only essential cookies needed for forms and security. We do not run third-party advertising trackers.</p>
+            <p><em>Last updated: @DateTime.Now.ToString("MMMM yyyy")</em></p>
+        </article>
+    </div>
+</section>
+<div style="height:var(--section-pad);"></div>

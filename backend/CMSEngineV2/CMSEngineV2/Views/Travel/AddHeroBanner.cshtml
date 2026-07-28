@@ -1,0 +1,79 @@
+@model ModelEntities.TravelEntities.HeroBannerInfo
+@{
+    ViewData["Title"] = Model != null && Model.BannerID != Guid.Empty ? "Update Hero Banner" : "Add Hero Banner";
+    var bannerImage = Model?.BackgroundImage;
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addherobanner" asp-controller="travel" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="BannerID">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s8">
+                                <input asp-for="Title" class="validate" required>
+                                <label asp-for="Title">Title</label>
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Subtitle" maxlength="500" class="materialize-textarea"></textarea>
+                                <label asp-for="Subtitle">Subtitle</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="CtaText" class="validate">
+                                <label asp-for="CtaText">CTA Button Text (e.g. Explore Tours)</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="CtaUrl" class="validate">
+                                <label asp-for="CtaUrl">CTA URL (e.g. /tours)</label>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Background Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="backgroundimagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="bannerpreview">
+                                </div>
+                                <input asp-for="BackgroundImage" hidden type="text">
+                                <p style="font-size:12px;color:#888;">Recommended: 1920 x 1080 or larger</p>
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(bannerImage) ? "/images/collection/coll-3.jpg" : bannerImage)" height="70" id="bannerpreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/travel/herobannerlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

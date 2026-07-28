@@ -1,0 +1,228 @@
+@model ModelEntities.TravelEntities.TourPackageInfo
+@{
+    ViewData["Title"] = Model != null && Model.PackageID != Guid.Empty ? "Update Tour Package" : "Add Tour Package";
+    var heroImage = Model?.HeroImage;
+    var ogImage = Model?.OgImage;
+    var difficulties = new[] { "Easy", "Moderate", "Challenging", "Strenuous" };
+    var destinations = ViewBag.Destinations as IEnumerable<ModelEntities.TravelEntities.TravelDestinationInfo>;
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                    @if (Model != null && Model.PackageID != Guid.Empty)
+                    {
+                        <a href="/travel/itinerarybuilder?id=@Model.PackageID" class="btn btn-primary" style="float:right;">
+                            <i class="fa fa-list-ol"></i> Open Itinerary Builder
+                        </a>
+                    }
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addpackage" asp-controller="travel" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="PackageID">
+                            <input asp-for="GalleryJson">
+                            <input type="text" name="removedgalleryimages" id="removedgalleryimages" value="">
+                        </div>
+
+                        <h5 style="margin:10px 0;">Basic Information</h5>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="Name" class="validate" required>
+                                <label asp-for="Name">Package Name</label>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <select asp-for="DestinationID" class="fstdropdown-select" required>
+                                    <option value="">Select Destination</option>
+                                    @if (destinations != null)
+                                    {
+                                        foreach (var d in destinations)
+                                        {
+                                            <option value="@d.DestinationID">@d.Name</option>
+                                        }
+                                    }
+                                </select>
+                                <label asp-for="DestinationID">Destination</label>
+                                <span asp-validation-for="DestinationID" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="Slug" class="validate">
+                                <label asp-for="Slug">Slug (leave blank to auto generate)</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+
+                        <h5 style="margin:10px 0;">Pricing & Group</h5>
+                        <div class="row">
+                            <div class="input-field col s3">
+                                <input asp-for="Price" type="number" step="0.01" class="validate" required>
+                                <label asp-for="Price">Price (USD)</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <input asp-for="DiscountPrice" type="number" step="0.01" class="validate">
+                                <label asp-for="DiscountPrice">Discount Price (optional)</label>
+                            </div>
+                            <div class="input-field col s2">
+                                <input asp-for="DurationDays" type="number" min="1" class="validate" required>
+                                <label asp-for="DurationDays">Duration (days)</label>
+                            </div>
+                            <div class="input-field col s2">
+                                <input asp-for="MaxPeople" type="number" min="1" class="validate">
+                                <label asp-for="MaxPeople">Max People</label>
+                            </div>
+                            <div class="input-field col s2">
+                                <select asp-for="Difficulty" class="fstdropdown-select">
+                                    <option value="">Difficulty</option>
+                                    @foreach (var d in difficulties)
+                                    {
+                                        <option value="@d">@d</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <h5 style="margin:10px 0;">Content</h5>
+                        <div class="row">
+                            <div class="input-field col s12 m-20">
+                                <textarea asp-for="Overview" class="materialize-textarea"></textarea>
+                                <label asp-for="Overview">Overview</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Highlights" class="materialize-textarea"></textarea>
+                                <label asp-for="Highlights">Highlights (one per line)</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <textarea asp-for="Included" class="materialize-textarea"></textarea>
+                                <label asp-for="Included">Included (one per line)</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <textarea asp-for="Excluded" class="materialize-textarea"></textarea>
+                                <label asp-for="Excluded">Excluded (one per line)</label>
+                            </div>
+                        </div>
+
+                        <h5 style="margin:10px 0;">Images</h5>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Hero Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="heroimagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="heropreview">
+                                </div>
+                                <input asp-for="HeroImage" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(heroImage) ? "/images/collection/coll-3.jpg" : heroImage)" height="70" id="heropreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s6">
+                                <h4>Gallery Images</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload (multiple)</strong>
+                                    <input name="galleryfiles" type="file" multiple accept=".png, .jpg, .jpeg, .webp" class="btn">
+                                </div>
+                            </div>
+                            <div class="col s12" id="existinggallery" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+                                @if (Model?.GalleryImages != null)
+                                {
+                                    foreach (var img in Model.GalleryImages)
+                                    {
+                                        <div class="gallery-thumb" style="position:relative;" data-img="@img">
+                                            <img src="@img" height="70" style="border-radius:6px;" />
+                                            <button type="button" class="cross-button remove-gallery-img" style="position:absolute;top:-8px;right:-8px;">&times;</button>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <h5 style="margin:10px 0;">SEO</h5>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="MetaTitle" class="validate" maxlength="200">
+                                <label asp-for="MetaTitle">Meta Title</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="CanonicalUrl" class="validate">
+                                <label asp-for="CanonicalUrl">Canonical URL</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <textarea asp-for="MetaDescription" maxlength="500" class="materialize-textarea"></textarea>
+                                <label asp-for="MetaDescription">Meta Description</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <textarea asp-for="MetaKeywords" maxlength="500" class="materialize-textarea"></textarea>
+                                <label asp-for="MetaKeywords">Meta Keywords</label>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>OpenGraph Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="ogimagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="ogpreview">
+                                </div>
+                                <input asp-for="OgImage" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(ogImage) ? "/images/collection/coll-3.jpg" : ogImage)" height="70" id="ogpreview" class="img-a-div" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-label-check col s4">
+                                <input asp-for="IsFeatured" type="checkbox" class="filled-in" />
+                                <label asp-for="IsFeatured">Featured</label>
+                            </div>
+                            <div class="input-label-check col s4">
+                                <input asp-for="IsPopular" type="checkbox" class="filled-in" />
+                                <label asp-for="IsPopular">Popular</label>
+                            </div>
+                            <div class="input-label-check col s4">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save Package</button>
+                                <a href="/travel/packagelist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('Overview', { height: 260 });
+        document.querySelectorAll('.remove-gallery-img').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = btn.closest('.gallery-thumb');
+                var removed = document.getElementById('removedgalleryimages');
+                removed.value = removed.value ? removed.value + ',' + wrap.dataset.img : wrap.dataset.img;
+                wrap.remove();
+            });
+        });
+    </script>
+}

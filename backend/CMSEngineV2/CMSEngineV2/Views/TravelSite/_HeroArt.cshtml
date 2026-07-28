@@ -1,0 +1,33 @@
+@* Layered SVG mountain art — fallback when no CMS image is set. Hue shifts via the tone param. *@
+@model string
+@{
+    var tone = Model ?? "0";
+}
+<svg class="hero-art" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(@(tone)deg);">
+    <defs>
+        <linearGradient id="sky-@tone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a5b6e" />
+            <stop offset=".55" stop-color="#7fa8ae" />
+            <stop offset="1" stop-color="#d9c9a8" />
+        </linearGradient>
+        <linearGradient id="far-@tone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9db4b4" />
+            <stop offset="1" stop-color="#6f8b8f" />
+        </linearGradient>
+        <linearGradient id="mid-@tone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4e6e6d" />
+            <stop offset="1" stop-color="#31504f" />
+        </linearGradient>
+        <linearGradient id="near-@tone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#22403c" />
+            <stop offset="1" stop-color="#132b28" />
+        </linearGradient>
+    </defs>
+    <rect width="1440" height="810" fill="url(#sky-@tone)" />
+    <circle cx="1130" cy="180" r="62" fill="#f7ecd8" opacity=".85" />
+    <path d="M0 470 L210 300 L340 420 L520 240 L700 430 L860 310 L1010 440 L1200 280 L1440 450 V810 H0 Z" fill="url(#far-@tone)" opacity=".75" />
+    <path d="M520 240 L560 300 L500 296 Z M1200 280 L1238 336 L1166 330 Z M210 300 L246 352 L180 348 Z" fill="#f4f6f4" opacity=".9" />
+    <path d="M0 560 L260 400 L430 520 L640 360 L830 540 L1040 400 L1250 540 L1440 430 V810 H0 Z" fill="url(#mid-@tone)" opacity=".9" />
+    <path d="M0 680 L300 540 L560 660 L840 520 L1120 660 L1440 560 V810 H0 Z" fill="url(#near-@tone)" />
+    <path d="M900 640 C960 600 1010 610 1060 645 M240 660 C300 620 350 630 400 662" stroke="#0d211e" stroke-width="3" fill="none" opacity=".35" />
+</svg>

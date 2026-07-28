@@ -1,0 +1,84 @@
+@model IEnumerable<ModelEntities.TravelEntities.TravelInformationInfo>
+@{
+    ViewData["Title"] = "Travel Information";
+    int i = 0;
+}
+
+@section ListAction {
+    <section>
+        <div class="fixed-action-btn vertical">
+            <a class="btn-floating btn-large red pulse">
+                <i class="large material-icons">mode_edit</i>
+            </a>
+            <ul>
+                <li>
+                    <a href="/travel/addtravelinfo" class="btn-floating blue"><span class="lnr lnr-plus-circle"></span></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="inn-title">
+                <h4>@ViewData["Title"]</h4>
+                <p>Visa, weather, packing lists, currency, tips, insurance, permits and emergency contacts.</p>
+            </div>
+            <div class="table_list_wrapper">
+                <table>
+                    <tr>
+                        <th>SN</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Order</th>
+                        <th>Active</th>
+                        <th>Action</th>
+                    </tr>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            i++;
+                            <tr class="dropdown_">
+                                <td><div class="serial_wrapper"><span class="loop_num">@i</span></div></td>
+                                <td>
+                                    <div class="details_wrapper">
+                                        <ul>
+                                            <li class="name_tag"><strong>@item.Title</strong></li>
+                                            <li>@item.Summary</li>
+                                        </ul>
+                                    </div>
+                                </td>
+                                <td><p>@item.Category</p></td>
+                                <td><p>@item.DisplayOrder</p></td>
+                                <td><p>@StringManuplation.BoolToString(item.IsActive)</p></td>
+                                <td>
+                                    <div class="drop_menu_wrapper">
+                                        <a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='id-@item.InfoID'><i class="material-icons">more_vert</i></a>
+                                        <ul id='id-@item.InfoID' class='dropdown-content'>
+                                            <li>
+                                                <a href="/travel/addtravelinfo?id=@item.InfoID">
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i> Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" data-id="@item.InfoID" data-deleteurl="/travel/deletetravelinfo" class="deletethis">
+                                                    <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6">No travel information yet.</td></tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

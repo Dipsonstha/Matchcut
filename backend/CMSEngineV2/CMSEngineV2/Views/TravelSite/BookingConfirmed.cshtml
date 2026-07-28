@@ -1,0 +1,25 @@
+@model ModelEntities.TravelEntities.TourBookingInfo
+
+<section class="section" style="padding-top:180px;">
+    <div class="container" style="max-width:640px;text-align:center;">
+        <div class="reveal in">
+            <span class="feature__icon" style="width:76px;height:76px;margin:0 auto 24px;border-radius:50%;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4 4L19 7" /></svg>
+            </span>
+            <h1 style="font-size:2.2rem;">Booking received!</h1>
+            <p style="font-size:1.05rem;color:var(--mist);">Your reference is <strong style="color:var(--pine);font-size:1.2em;">@Model.BookingRef</strong></p>
+            <div class="price-card" style="position:static;text-align:left;margin-top:30px;">
+                <div class="price-card__row"><span>Tour</span><strong>@Model.PackageName</strong></div>
+                <div class="price-card__row"><span>Travellers</span><strong>@Model.Travelers</strong></div>
+                <div class="price-card__row"><span>Travel date</span><strong>@(Model.TravelDate?.ToString("dd MMMM yyyy") ?? "Flexible")</strong></div>
+                <div class="price-card__row"><span>Status</span><strong>@Model.Status — awaiting confirmation</strong></div>
+            </div>
+            <p style="margin-top:26px;color:var(--mist);">We've sent the details to <strong>@Model.Email</strong> and our team will confirm availability within 24 hours. No payment is taken until your booking is confirmed.</p>
+            <div style="display:flex;gap:14px;justify-content:center;margin-top:20px;">
+                <a href="/tours" class="btn btn--primary">Browse more tours</a>
+                <a href="/" class="btn btn--line">Back to home</a>
+            </div>
+        </div>
+    </div>
+</section>
+<div style="height:var(--section-pad);"></div>

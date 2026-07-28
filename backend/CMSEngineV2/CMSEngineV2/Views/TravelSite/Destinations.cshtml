@@ -1,0 +1,61 @@
+@model List<ModelEntities.TravelEntities.TravelDestinationInfo>
+
+<section class="page-hero">
+    <div class="page-hero__media">
+        <partial name="_HeroArt" model="@("15")" />
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb"><a href="/">Home</a> <span>/</span> <span>Destinations</span></div>
+            <h1>Destinations</h1>
+            <p class="lead" style="color:rgba(255,255,255,.85);max-width:56ch;">Every region we know like the back of our hand — from Everest's ice falls to Bhutan's cloud forests.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (Model.Any())
+        {
+            <div class="card-grid card-grid--3 reveal-stagger in">
+                @foreach (var d in Model)
+                {
+                    <a class="dest-card" href="/destinations/@d.Slug">
+                        <div class="dest-card__media skeleton">
+                            @if (!string.IsNullOrEmpty(d.HeroImage))
+                            {
+                                <img class="lazyimg" src="@d.HeroImage" alt="@d.Name" loading="lazy" />
+                            }
+                            else
+                            {
+                                <partial name="_HeroArt" model="@((Math.Abs(d.Name?.GetHashCode() ?? 0) % 90).ToString())" />
+                            }
+                        </div>
+                        @if (d.PackageCount > 0)
+                        {
+                            <span class="dest-card__tours">@d.PackageCount tours</span>
+                        }
+                        <div class="dest-card__body">
+                            <h3>@d.Name</h3>
+                            <span class="sub">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                @d.Country@(string.IsNullOrEmpty(d.Region) ? "" : " · " + d.Region)
+                            </span>
+                            @if (!string.IsNullOrEmpty(d.ShortDescription))
+                            {
+                                <p style="font-size:14px;color:rgba(255,255,255,.75);margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">@d.ShortDescription</p>
+                            }
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Destinations are being prepared — check back soon.</p>
+        }
+    </div>
+</section>
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>

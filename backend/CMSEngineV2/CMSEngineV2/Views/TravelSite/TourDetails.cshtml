@@ -1,0 +1,268 @@
+@model ModelEntities.TravelEntities.TourDetailViewModel
+@{
+    var p = Model.Package;
+    var hasDiscount = p.DiscountPrice.HasValue && p.DiscountPrice > 0 && p.DiscountPrice < p.Price;
+    var displayPrice = hasDiscount ? p.DiscountPrice.Value : p.Price;
+    var highlights = (p.Highlights ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var included = (p.Included ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var excluded = (p.Excluded ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<section class="page-hero page-hero--tall">
+    <div class="page-hero__media">
+        @if (!string.IsNullOrEmpty(p.HeroImage))
+        {
+            <img src="@p.HeroImage" alt="@p.Name" fetchpriority="high" />
+        }
+        else
+        {
+            <partial name="_HeroArt" model="@((Math.Abs(p.Name.GetHashCode()) % 90).ToString())" />
+        }
+    </div>
+    <div class="page-hero__inner">
+        <div class="container">
+            <div class="crumb">
+                <a href="/">Home</a> <span>/</span>
+                <a href="/tours">Tours</a> <span>/</span>
+                <span>@p.Name</span>
+            </div>
+            <h1>@p.Name</h1>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;color:rgba(255,255,255,.85);font-size:14.5px;">
+                <span>📍 <a href="/destinations/@p.DestinationSlug" style="text-decoration:underline;">@p.DestinationName</a></span>
+                <span>🕒 @p.DurationDays days</span>
+                @if (!string.IsNullOrEmpty(p.Difficulty))
+                {
+                    <span>⛰ @p.Difficulty</span>
+                }
+                @if (p.MaxPeople.HasValue)
+                {
+                    <span>👥 Max @p.MaxPeople people</span>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start;" class="detail-grid">
+            <div>
+                @* overview *@
+                <div class="reveal in">
+                    <span class="kicker">Overview</span>
+                    <div class="prose">@Html.Raw(p.Overview)</div>
+                </div>
+
+                @* highlights *@
+                @if (highlights.Any())
+                {
+                    <div class="reveal" style="margin-top:48px;">
+                        <span class="kicker">Highlights</span>
+                        <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+                            @foreach (var h in highlights)
+                            {
+                                <li style="display:flex;gap:11px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 18px;font-size:15px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px;"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8L12 2z" /></svg>
+                                    @h
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @* itinerary *@
+                @if (p.ItineraryDays.Any())
+                {
+                    <div class="reveal" style="margin-top:56px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+                            <div>
+                                <span class="kicker">Day by day</span>
+                                <h2 style="font-size:1.7rem;">Complete itinerary</h2>
+                            </div>
+                            <button type="button" class="btn btn--line btn--sm" data-expand-all>Expand all</button>
+                        </div>
+                        <div class="itinerary" style="margin-top:24px;">
+                            @foreach (var day in p.ItineraryDays)
+                            {
+                                <div class="itin-item @(day.DayNumber == 1 ? "open" : "")">
+                                    <div class="itin-item__dot">@day.DayNumber</div>
+                                    <div class="itin-item__card">
+                                        <div class="itin-item__head">
+                                            <h4>Day @day.DayNumber — @day.Title</h4>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+                                        </div>
+                                        <div class="itin-item__body">
+                                            <div class="itin-item__body-inner">
+                                                <div class="itin-facts">
+                                                    @if (!string.IsNullOrEmpty(day.Distance))
+                                                    {
+                                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17h8m0 0-4-4m4 4-4 4M11 7H3m0 0 4-4M3 7l4 4" /></svg>@day.Distance</span>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(day.Altitude))
+                                                    {
+                                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19h18M5 19l5.5-11 3 6 2.5-4 3 9" /></svg>@day.Altitude</span>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(day.Meals))
+                                                    {
+                                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 3v18M18 3c-1.7 0-3 2.2-3 5v4h3m0-9v18" /></svg>@day.Meals</span>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(day.Accommodation))
+                                                    {
+                                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6" /></svg>@day.Accommodation</span>
+                                                    }
+                                                </div>
+                                                @if (!string.IsNullOrEmpty(day.Description))
+                                                {
+                                                    <p style="font-size:15px;color:var(--ink-soft);margin:0;">@day.Description</p>
+                                                }
+                                                @if (day.Images.Any())
+                                                {
+                                                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                                                        @foreach (var img in day.Images)
+                                                        {
+                                                            <a class="glightbox" href="@img" style="border-radius:8px;overflow:hidden;">
+                                                                <img src="@img" alt="Day @day.DayNumber" style="height:78px;width:110px;object-fit:cover;" loading="lazy" />
+                                                            </a>
+                                                        }
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* gallery *@
+                @if (p.GalleryImages.Any())
+                {
+                    <div class="reveal" style="margin-top:56px;">
+                        <span class="kicker">Gallery</span>
+                        <div class="masonry" style="columns:2 260px;">
+                            @foreach (var img in p.GalleryImages)
+                            {
+                                <a class="masonry__item glightbox" href="@img">
+                                    <img class="lazyimg" src="@img" alt="@p.Name" loading="lazy" />
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* included / excluded *@
+                @if (included.Any() || excluded.Any())
+                {
+                    <div class="reveal" style="margin-top:56px;">
+                        <span class="kicker">What's covered</span>
+                        <div class="incl-excl">
+                            <div>
+                                <h3>Included</h3>
+                                <ul>
+                                    @foreach (var item in included)
+                                    {
+                                        <li class="yes">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4 4L19 7" /></svg>
+                                            @item
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Excluded</h3>
+                                <ul>
+                                    @foreach (var item in excluded)
+                                    {
+                                        <li class="no">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                                            @item
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @* faqs *@
+                @if (Model.Faqs.Any())
+                {
+                    <div class="reveal" style="margin-top:56px;">
+                        <span class="kicker">Good to know</span>
+                        @foreach (var f in Model.Faqs)
+                        {
+                            <details class="faq-item">
+                                <summary>
+                                    @f.Question
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                                </summary>
+                                <div class="faq-body">@f.Answer</div>
+                            </details>
+                        }
+                    </div>
+                }
+            </div>
+
+            @* price card *@
+            <aside>
+                <div class="price-card">
+                    <div class="price">
+                        @if (hasDiscount)
+                        {
+                            <s>$@p.Price.ToString("N0")</s>
+                        }
+                        $@displayPrice.ToString("N0")
+                        <small>per person</small>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <div class="price-card__row"><span>Duration</span><strong>@p.DurationDays days</strong></div>
+                        @if (!string.IsNullOrEmpty(p.Difficulty))
+                        {
+                            <div class="price-card__row"><span>Difficulty</span><strong>@p.Difficulty</strong></div>
+                        }
+                        @if (p.MaxPeople.HasValue)
+                        {
+                            <div class="price-card__row"><span>Group size</span><strong>Up to @p.MaxPeople</strong></div>
+                        }
+                        <div class="price-card__row"><span>Destination</span><strong>@p.DestinationName</strong></div>
+                    </div>
+                    <a href="/booking/@p.Slug" class="btn btn--gold">Book this tour</a>
+                    <a href="/contact" class="btn btn--line" style="margin-top:10px;">Ask a question</a>
+                    <p class="form-note" style="margin:16px 0 0;text-align:center;">Free cancellation up to 30 days before departure.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@* related tours *@
+@if (Model.RelatedTours.Any())
+{
+    <section class="section section--sand">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Keep exploring</span>
+                <h2>More in @p.DestinationName</h2>
+            </div>
+            <div class="card-grid card-grid--3 reveal-stagger">
+                @foreach (var rt in Model.RelatedTours)
+                {
+                    <partial name="_TourCard" model="rt" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<partial name="_NewsletterBand" />
+<div style="height:var(--section-pad);"></div>
+
+@section css {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+    <style>@@media (max-width: 960px) { .detail-grid { grid-template-columns: 1fr !important; } .price-card { position: static !important; } }</style>
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script>GLightbox({ selector: '.glightbox' });</script>
+}
