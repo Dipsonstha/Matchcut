@@ -124,6 +124,20 @@ namespace LogicLayes.DataProvider
             return true;
 
         }
+        public async Task<bool> UpdatePhoto(Guid userId, string smallPhoto, string mediumPhoto, Guid updatedBy)
+        {
+            List<SQLParam> param = new List<SQLParam>
+            {
+                new SQLParam("@UserId", userId),
+                new SQLParam("@SmallPhoto", smallPhoto),
+                new SQLParam("@MediumPhoto", mediumPhoto),
+                new SQLParam("@UpdatedBy", updatedBy),
+                new SQLParam("@UpdatedOn", DateTime.Now),
+            };
+            OutPutModel objOutPutModel = await new SQLGetAsync()
+                .ExecuteAsObjectAsync<OutPutModel>("[dbo].[usp_AppUser_UpdatePhoto]", param);
+            return objOutPutModel != null && objOutPutModel.Success;
+        }
         public async Task<PasswordManager> GetoldPasswordById(Guid objUserId)
         {
             SQLGetAsync SQLH = new SQLGetAsync();

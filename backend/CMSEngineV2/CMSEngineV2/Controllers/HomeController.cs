@@ -5,8 +5,9 @@ using System.Diagnostics;
 namespace CMSEngineV2.Controllers
 {
     /// <summary>
-    /// Minimal error endpoints. The public travel website lives in TravelSiteController;
-    /// the old college frontend that used to live here has been removed.
+    /// Minimal error endpoints for the admin CMS. There is no public site anymore -
+    /// this backend is admin-only, with the Next.js frontend and MatchCut.Api serving
+    /// end users separately.
     /// </summary>
     public class HomeController : Controller
     {
@@ -23,7 +24,7 @@ namespace CMSEngineV2.Controllers
         public IActionResult PageNotFound()
         {
             Response.StatusCode = 404;
-            return View("~/Views/TravelSite/NotFound.cshtml");
+            return View("PageNotFound");
         }
     }
 }

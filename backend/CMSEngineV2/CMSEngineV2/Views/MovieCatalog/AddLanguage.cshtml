@@ -1,0 +1,47 @@
+@model ModelEntities.MovieEntities.LanguageInfo
+@{
+    ViewData["Title"] = Model != null && Model.LanguageID != Guid.Empty ? "Update Language" : "Add Language";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addlanguage" asp-controller="moviecatalog" method="post">
+                        <div class="row" hidden>
+                            <input asp-for="LanguageID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s8">
+                                <input asp-for="Name" class="validate" required>
+                                <label asp-for="Name">Name</label>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="Code" class="validate" required maxlength="10" placeholder="en">
+                                <label asp-for="Code">ISO Code</label>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/moviecatalog/languagelist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

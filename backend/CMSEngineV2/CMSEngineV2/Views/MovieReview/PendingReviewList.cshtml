@@ -1,0 +1,52 @@
+@model IEnumerable<ModelEntities.UserMovieEntities.MovieReviewInfo>
+@{
+    ViewData["Title"] = "Pending Reviews";
+    int i = 0;
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="inn-title">
+                <h4>@ViewData["Title"]</h4>
+                <p>User-submitted movie reviews awaiting moderation.</p>
+            </div>
+            <div class="table_list_wrapper">
+                <table>
+                    <tr>
+                        <th>SN</th>
+                        <th>Reviewer</th>
+                        <th>Rating</th>
+                        <th>Review</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            i++;
+                            <tr class="dropdown_">
+                                <td><div class="serial_wrapper"><span class="loop_num">@i</span></div></td>
+                                <td><p>@item.ReviewerName</p></td>
+                                <td><p>@item.Rating / 10</p></td>
+                                <td><p>@item.ReviewText</p></td>
+                                <td><p>@item.AddedOn.ToString("yyyy-MM-dd")</p></td>
+                                <td>
+                                    <form asp-action="approvereview" asp-controller="moviereview" method="post" style="display:inline;">
+                                        <input type="hidden" name="reviewId" value="@item.ReviewID" />
+                                        <button type="submit" class="btn btn-success btn-small">Approve</button>
+                                    </form>
+                                    <a href="javascript:void(0);" data-id="@item.ReviewID" data-deleteurl="/moviereview/deletereview" class="deletethis btn btn-danger btn-small">Reject</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6">No reviews pending moderation.</td></tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

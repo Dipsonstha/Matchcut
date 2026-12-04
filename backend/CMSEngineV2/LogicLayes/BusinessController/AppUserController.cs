@@ -111,6 +111,10 @@ namespace LogicLayes.BusinessController
             return objOutPutModel;
 
         }
+        public async Task<bool> UpdateUserPhoto(Guid userId, string smallPhoto, string mediumPhoto)
+        {
+            return await new UserDataProvider().UpdatePhoto(userId, smallPhoto, mediumPhoto, userId);
+        }
         public async Task<ForgetPasswordInfo> SetForForgotPassword(ForgetPasswordInfo objForgetPassword)
         {
             objForgetPassword= await new UserDataProvider().SetForForgotPassword(objForgetPassword);

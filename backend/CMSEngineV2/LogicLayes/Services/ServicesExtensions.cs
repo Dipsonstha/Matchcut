@@ -1,7 +1,10 @@
+using LogicLayes.Services.Analytics;
 using LogicLayes.Services.ContactUs;
 using LogicLayes.Services.Message;
+using LogicLayes.Services.Movies;
 using LogicLayes.Services.Permission;
-using LogicLayes.Services.Travel;
+using LogicLayes.Services.Sponsors;
+using LogicLayes.Services.UserMovieData;
 using Microsoft.Extensions.DependencyInjection;
 using ServicesLayers.AppPageServices;
 using System;
@@ -21,7 +24,10 @@ namespace LogicLayes.Services
             services.AddScoped<IAppPagesService, AppPagesServices>();
             services.AddScoped<IAppPageService, AppPageService>();
             services.AddScoped<IMessageServices, MessageServices>();
-            services.AddScoped<ITravelService, TravelService>();
+            services.AddScoped<IMovieService, MovieService>();
+            services.AddScoped<IUserMovieDataService, UserMovieDataService>();
+            services.AddScoped<ISponsorService, SponsorService>();
+            services.AddScoped<IAnalyticsService, AnalyticsService>();
             return services;
         }
 

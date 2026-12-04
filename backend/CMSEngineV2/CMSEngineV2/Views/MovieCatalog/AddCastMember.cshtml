@@ -1,0 +1,56 @@
+@model ModelEntities.MovieEntities.CastMemberInfo
+@{
+    ViewData["Title"] = Model != null && Model.CastMemberID != Guid.Empty ? "Update Cast Member" : "Add Cast Member";
+    var photo = Model?.PhotoUrl;
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addcastmember" asp-controller="moviecatalog" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="CastMemberID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="Name" class="validate" required>
+                                <label asp-for="Name">Name</label>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Photo</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="photofile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="photopreview">
+                                </div>
+                                <input asp-for="PhotoUrl" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(photo) ? "/images/collection/coll-3.jpg" : photo)" height="70" id="photopreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/moviecatalog/castmemberlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

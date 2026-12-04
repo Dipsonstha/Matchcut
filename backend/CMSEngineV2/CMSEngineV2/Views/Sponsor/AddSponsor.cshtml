@@ -1,0 +1,97 @@
+@model ModelEntities.SponsorEntities.SponsorInfo
+@{
+    ViewData["Title"] = Model != null && Model.SponsorID != Guid.Empty ? "Update Sponsor" : "Add Sponsor";
+    var logo = Model?.LogoUrl;
+    var allMovies = ViewBag.AllMovies as List<ModelEntities.MovieEntities.MovieInfo> ?? new List<ModelEntities.MovieEntities.MovieInfo>();
+    var sponsoredIds = Model?.SponsoredMovieIds ?? new List<Guid>();
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addsponsor" asp-controller="sponsor" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="SponsorID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="Name" class="validate" required>
+                                <label asp-for="Name">Sponsor Name</label>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="WebsiteUrl" class="validate">
+                                <label asp-for="WebsiteUrl">Website URL</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="CTAText" class="validate" placeholder="Learn More">
+                                <label asp-for="CTAText">CTA Button Text</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="CTAUrl" class="validate">
+                                <label asp-for="CTAUrl">CTA URL</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s4">
+                                <input asp-for="CampaignStartDate" type="date" class="validate">
+                                <label asp-for="CampaignStartDate">Campaign Start</label>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="CampaignEndDate" type="date" class="validate">
+                                <label asp-for="CampaignEndDate">Campaign End</label>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Logo</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="logofile" type="file" accept=".png, .jpg, .jpeg, .webp, .svg" class="btn form-image-inputs" data-imgid="logopreview">
+                                </div>
+                                <input asp-for="LogoUrl" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(logo) ? "/images/collection/coll-3.jpg" : logo)" height="60" id="logopreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <h5>Sponsored Movies</h5>
+                        <div class="row" style="max-height:260px;overflow-y:auto;">
+                            @foreach (var m in allMovies)
+                            {
+                                var isChecked = sponsoredIds.Contains(m.MovieID);
+                                <div class="input-label-check col s4">
+                                    <input type="checkbox" name="sponsoredMovieIds" value="@m.MovieID" class="filled-in" checked="@(isChecked ? "checked" : null)" />
+                                    <label>@m.Title</label>
+                                </div>
+                            }
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/sponsor/sponsorlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

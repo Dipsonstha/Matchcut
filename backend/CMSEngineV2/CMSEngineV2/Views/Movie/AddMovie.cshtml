@@ -1,0 +1,221 @@
+@model ModelEntities.MovieEntities.MovieFormViewModel
+@{
+    ViewData["Title"] = Model.Movie != null && Model.Movie.MovieID != Guid.Empty ? "Update Movie" : "Add Movie";
+    var poster = Model.Movie?.PosterImageUrl;
+    var backdrop = Model.Movie?.BackdropImageUrl;
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addmovie" asp-controller="movie" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="Movie.MovieID">
+                        </div>
+
+                        <h5>Details</h5>
+                        <div class="row">
+                            <div class="input-field col s8">
+                                <input asp-for="Movie.Title" class="validate" required>
+                                <label asp-for="Movie.Title">Title</label>
+                                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="Movie.Slug" class="validate">
+                                <label asp-for="Movie.Slug">Slug (leave blank to auto-generate)</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="Movie.Tagline" class="validate">
+                                <label asp-for="Movie.Tagline">Tagline</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Movie.Overview" class="materialize-textarea"></textarea>
+                                <label asp-for="Movie.Overview">Overview</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s3">
+                                <input asp-for="Movie.ReleaseDate" type="date" class="validate">
+                                <label asp-for="Movie.ReleaseDate">Release Date</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <input asp-for="Movie.RuntimeMinutes" type="number" class="validate">
+                                <label asp-for="Movie.RuntimeMinutes">Runtime (minutes)</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <select asp-for="Movie.AgeRatingID" class="fstdropdown-select">
+                                    <option value="">Unrated</option>
+                                    @foreach (var r in Model.AllAgeRatings)
+                                    {
+                                        <option value="@r.AgeRatingID">@r.Code</option>
+                                    }
+                                </select>
+                                <label asp-for="Movie.AgeRatingID">Age Rating</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <select asp-for="Movie.LanguageID" class="fstdropdown-select">
+                                    <option value="">Unspecified</option>
+                                    @foreach (var l in Model.AllLanguages)
+                                    {
+                                        <option value="@l.LanguageID">@l.Name</option>
+                                    }
+                                </select>
+                                <label asp-for="Movie.LanguageID">Original Language</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s3">
+                                <select asp-for="Movie.Status" class="fstdropdown-select">
+                                    <option value="Draft">Draft</option>
+                                    <option value="Published">Published</option>
+                                </select>
+                                <label asp-for="Movie.Status">Status</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <input asp-for="Movie.VoteAverage" type="number" step="0.1" class="validate">
+                                <label asp-for="Movie.VoteAverage">Vote Average</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <input asp-for="Movie.VoteCount" type="number" class="validate">
+                                <label asp-for="Movie.VoteCount">Vote Count</label>
+                            </div>
+                            <div class="input-field col s3">
+                                <input asp-for="Movie.DisplayOrder" type="number" class="validate">
+                                <label asp-for="Movie.DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s4">
+                                <input asp-for="Movie.IsFeatured" type="checkbox" class="filled-in" />
+                                <label asp-for="Movie.IsFeatured">Featured</label>
+                            </div>
+                            <div class="input-label-check col s4">
+                                <input asp-for="Movie.IsTrending" type="checkbox" class="filled-in" />
+                                <label asp-for="Movie.IsTrending">Trending</label>
+                            </div>
+                            <div class="input-label-check col s4">
+                                <input asp-for="Movie.IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="Movie.IsActive">Active</label>
+                            </div>
+                        </div>
+
+                        <h5>Images</h5>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Poster</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="posterimagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="posterpreview">
+                                </div>
+                                <input asp-for="Movie.PosterImageUrl" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(poster) ? "/images/collection/coll-3.jpg" : poster)" height="90" id="posterpreview" class="img-a-div" />
+                            </div>
+                            <div class="input-field col s4">
+                                <h4>Backdrop</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="backdropimagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="backdroppreview">
+                                </div>
+                                <input asp-for="Movie.BackdropImageUrl" hidden type="text">
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="@(string.IsNullOrEmpty(backdrop) ? "/images/collection/coll-3.jpg" : backdrop)" height="60" id="backdroppreview" class="img-a-div" />
+                            </div>
+                        </div>
+
+                        <h5>Genres</h5>
+                        <div class="row">
+                            @foreach (var g in Model.AllGenres)
+                            {
+                                var isChecked = Model.SelectedGenreIds.Contains(g.GenreID);
+                                <div class="input-label-check col s3">
+                                    <input type="checkbox" name="SelectedGenreIds" value="@g.GenreID" class="filled-in" checked="@(isChecked ? "checked" : null)" />
+                                    <label>@g.Name</label>
+                                </div>
+                            }
+                        </div>
+
+                        <h5>Categories</h5>
+                        <div class="row">
+                            @foreach (var c in Model.AllCategories)
+                            {
+                                var isChecked = Model.SelectedCategoryIds.Contains(c.MovieCategoryID);
+                                <div class="input-label-check col s3">
+                                    <input type="checkbox" name="SelectedCategoryIds" value="@c.MovieCategoryID" class="filled-in" checked="@(isChecked ? "checked" : null)" />
+                                    <label>@c.Name</label>
+                                </div>
+                            }
+                        </div>
+
+                        <h5>Content Descriptors</h5>
+                        <div class="row">
+                            @foreach (var d in Model.AllContentDescriptors)
+                            {
+                                var isChecked = Model.SelectedContentDescriptorIds.Contains(d.ContentDescriptorID);
+                                <div class="input-label-check col s3">
+                                    <input type="checkbox" name="SelectedContentDescriptorIds" value="@d.ContentDescriptorID" class="filled-in" checked="@(isChecked ? "checked" : null)" />
+                                    <label>@d.Label</label>
+                                </div>
+                            }
+                        </div>
+
+                        <h5>Where to Watch</h5>
+                        <div class="table_list_wrapper">
+                            <table>
+                                <tr><th>Assign</th><th>Platform</th><th>Deep Link URL</th></tr>
+                                @for (var idx = 0; idx < Model.PlatformRows.Count; idx++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <input type="hidden" asp-for="PlatformRows[idx].StreamingPlatformID" />
+                                            <input type="checkbox" asp-for="PlatformRows[idx].Assigned" class="filled-in" />
+                                        </td>
+                                        <td>@Model.PlatformRows[idx].Name</td>
+                                        <td><input asp-for="PlatformRows[idx].DeepLinkUrl" class="validate" placeholder="https://..." /></td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+
+                        <h5>Cast</h5>
+                        <div class="table_list_wrapper">
+                            <table>
+                                <tr><th>Assign</th><th>Actor</th><th>Character Name</th><th>Order</th></tr>
+                                @for (var idx = 0; idx < Model.CastRows.Count; idx++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <input type="hidden" asp-for="CastRows[idx].CastMemberID" />
+                                            <input type="checkbox" asp-for="CastRows[idx].Assigned" class="filled-in" />
+                                        </td>
+                                        <td>@Model.CastRows[idx].Name</td>
+                                        <td><input asp-for="CastRows[idx].CharacterName" class="validate" /></td>
+                                        <td><input asp-for="CastRows[idx].DisplayOrder" type="number" class="validate" style="width:70px;" /></td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/movie/movielist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

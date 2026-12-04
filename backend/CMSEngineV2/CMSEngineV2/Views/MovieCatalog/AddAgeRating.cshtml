@@ -1,0 +1,56 @@
+@model ModelEntities.MovieEntities.AgeRatingInfo
+@{
+    ViewData["Title"] = Model != null && Model.AgeRatingID != Guid.Empty ? "Update Age Rating" : "Add Age Rating";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addageRating" asp-controller="moviecatalog" method="post">
+                        <div class="row" hidden>
+                            <input asp-for="AgeRatingID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s4">
+                                <input asp-for="Code" class="validate" required placeholder="PG-13">
+                                <label asp-for="Code">Code</label>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="MinAge" type="number" class="validate">
+                                <label asp-for="MinAge">Minimum Age</label>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Description" class="materialize-textarea"></textarea>
+                                <label asp-for="Description">Description</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/moviecatalog/ageratinglist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

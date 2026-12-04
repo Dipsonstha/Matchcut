@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommonServices\CommonServices.csproj" />
+    <ProjectReference Include="..\DapperCrud\DapperCrud.csproj" />
+    <ProjectReference Include="..\LogicLayes\LogicLayes.csproj" />
+    <ProjectReference Include="..\ModelEntities\ModelEntities.csproj" />
+    <ProjectReference Include="..\UserAgent\UserAgent.csproj" />
+  </ItemGroup>
+
+</Project>

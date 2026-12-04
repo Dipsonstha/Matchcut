@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using ModelEntities.BlogEntities;
 using ModelEntities.CommonEntities;
 using ModelEntities.MenuEntities;
+using ModelEntities.MovieEntities;
 using ModelEntities.SystemManageModel;
 using ModelEntities.Users;
 using System;
@@ -22,7 +23,9 @@ using LogicLayers.BusinessController;
 using LogicLayers.Common;
 using ModelEntities.PageListing;
 using LogicLayes.Services.Facebook;
-using LogicLayes.Services.Travel;
+using LogicLayes.Services.Movies;
+using LogicLayes.Services.Sponsors;
+using LogicLayes.Services.UserMovieData;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using NuGet.Protocol;
@@ -42,7 +45,9 @@ namespace CMSEngineV2.Controllers
         private readonly Lazy<IFacebookService> _facebookService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<AdminController> _logger;
-        private readonly ITravelService travelService;
+        private readonly IMovieService movieService;
+        private readonly ISponsorService sponsorService;
+        private readonly IUserMovieDataService userMovieDataService;
 
 
         public AdminController(ICheckPermission checkPermission,
@@ -51,10 +56,14 @@ namespace CMSEngineV2.Controllers
             IWebHostEnvironment environment,
             IConfiguration configuration,
             IEmailHelper emailHelper,
-            ITravelService travelService,
+            IMovieService movieService,
+            ISponsorService sponsorService,
+            IUserMovieDataService userMovieDataService,
             ILogger<AdminController> logger) : base(checkPermission)
         {
-            this.travelService = travelService;
+            this.movieService = movieService;
+            this.sponsorService = sponsorService;
+            this.userMovieDataService = userMovieDataService;
             this.emailHelper = emailHelper;
             this.checkPermission = checkPermission;
             this.environment = environment;
@@ -114,7 +123,15 @@ namespace CMSEngineV2.Controllers
         [HttpGet]
         public async Task<IActionResult> DashBoard()
         {
-            var stats = await travelService.GetDashboardStatsAsync();
+            var pendingReviews = await userMovieDataService.GetPendingReviewsAsync();
+            var stats = new MovieDashboardStats
+            {
+                TotalMovies = await movieService.Movies.RecordCountAsync("Where IsDeleted=0"),
+                PublishedMovies = await movieService.Movies.RecordCountAsync("Where IsDeleted=0 AND Status='Published'"),
+                TotalGenres = await movieService.Genres.RecordCountAsync("Where IsDeleted=0"),
+                PendingReviews = pendingReviews.Count(),
+                ActiveSponsors = await sponsorService.Sponsors.RecordCountAsync("Where IsDeleted=0 AND IsActive=1"),
+            };
             return View(stats);
         }
         [NonAction]

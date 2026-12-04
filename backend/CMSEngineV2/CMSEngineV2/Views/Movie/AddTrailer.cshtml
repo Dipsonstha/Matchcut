@@ -1,0 +1,58 @@
+@model ModelEntities.MovieEntities.MovieTrailerInfo
+@{
+    var movie = ViewBag.Movie as ModelEntities.MovieEntities.MovieInfo;
+    ViewData["Title"] = Model != null && Model.MovieTrailerID != Guid.Empty ? "Update Trailer" : "Add Trailer";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"] - @movie?.Title</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addtrailer" asp-controller="movie" method="post">
+                        <div class="row" hidden>
+                            <input asp-for="MovieTrailerID">
+                            <input asp-for="MovieID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s8">
+                                <input asp-for="Title" class="validate">
+                                <label asp-for="Title">Title</label>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="VideoUrl" class="validate" required placeholder="https://youtube.com/watch?v=...">
+                                <label asp-for="VideoUrl">Video URL</label>
+                                <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="ThumbnailUrl" class="validate">
+                                <label asp-for="ThumbnailUrl">Thumbnail URL</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/movie/trailerlist?movieId=@Model.MovieID" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -4,9 +4,21 @@
     {
       "name": "matchcut-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "matchcut-api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "backend/CMSEngineV2/MatchCut.Api", "--urls", "http://localhost:5200"],
+      "port": 5200
+    },
+    {
+      "name": "matchcut-admin",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "backend/CMSEngineV2/CMSEngineV2", "--urls", "http://localhost:5273"],
+      "port": 5273
     }
   ]
 }

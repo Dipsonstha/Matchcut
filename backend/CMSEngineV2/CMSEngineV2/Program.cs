@@ -48,6 +48,12 @@ builder.Services.AddSingleton<IConfiguration>(configuration);
 ServiceProvider serviceProvider = builder.Services.BuildServiceProvider();
 IDatabaseFactory dbFactory = DatabaseFactories.SetFactory(Dialect.SQLServer, serviceProvider);
 
+// The legacy SQLHelpers stored-procedure path (used by AppUserController.RegisterUser,
+// i.e. the admin "Add User" form) reads its connection string from this static field
+// rather than DI. The one call site that used to set it is commented out, so it was
+// never actually initialized - set it here.
+SQLHelper.SQLHandlerAsync.Connectionconfig = configuration.GetConnectionString("DatabaseConnection");
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme,
            options =>
@@ -139,6 +145,8 @@ app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapGet("/", () => Results.Redirect("/account/login"));
 
 app.MapControllerRoute(
     name: "default",

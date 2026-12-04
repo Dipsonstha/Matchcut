@@ -1,0 +1,62 @@
+@model ModelEntities.MovieEntities.MovieImageInfo
+@{
+    var movie = ViewBag.Movie as ModelEntities.MovieEntities.MovieInfo;
+    ViewData["Title"] = "Add Image";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"] - @movie?.Title</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addimage" asp-controller="movie" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <input asp-for="MovieID">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <select asp-for="ImageType" class="fstdropdown-select">
+                                    <option value="Gallery">Gallery</option>
+                                    <option value="Poster">Poster</option>
+                                    <option value="Backdrop">Backdrop</option>
+                                </select>
+                                <label asp-for="ImageType">Image Type</label>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="DisplayOrder" type="number" class="validate">
+                                <label asp-for="DisplayOrder">Display Order</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="Caption" class="validate">
+                                <label asp-for="Caption">Caption</label>
+                            </div>
+                        </div>
+                        <div class="row upload_section">
+                            <div class="input-field col s4">
+                                <h4>Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="imagefile" type="file" accept=".png, .jpg, .jpeg, .webp" class="btn form-image-inputs" data-imgid="imagepreview">
+                                </div>
+                            </div>
+                            <div class="container input-field img-wrap">
+                                <img src="/images/collection/coll-3.jpg" height="70" id="imagepreview" class="img-a-div" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="/movie/imagelist?movieId=@Model.MovieID" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
